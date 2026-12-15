@@ -23,12 +23,12 @@ runs:
         dest="$HOME/.nimby/nim"
         
         echo "Downloading Nim $version for $platform..."
-        curl -sSL "$url" -o nim.zip
+        curl -fsSL "$url" -o nim.zip
         
         echo "Extracting to $dest..."
+        powershell.exe -NoProfile -NonInteractive -Command "Expand-Archive -LiteralPath 'nim.zip' -DestinationPath '.' -Force -ErrorAction Stop"
         rm -rf "$dest"
         mkdir -p "$HOME/.nimby"
-        unzip -q nim.zip
         mv "nim-$version-$platform" "$dest"
         
         echo "Adding Nim bin to PATH..."
